@@ -101,11 +101,17 @@
       texto.style.setProperty('--chip-mueve', n(gap - m.gF) + 'px');
     }
 
-    function paso() {
-      var dt = 1 / 60;
+    var tPrevio = 0;
+    function paso(ts) {
+      var dt = Math.min((ts - tPrevio) / 1000 || 1 / 60, 1 / 20);
+      tPrevio = ts;
       var k = objetivo ? 55 : 80, amort = 2 * Math.sqrt(k);
-      v += (k * (objetivo - p) - amort * v) * dt;
-      p += v * dt;
+      while (dt > 0) {
+        var h = Math.min(dt, 1 / 120);
+        v += (k * (objetivo - p) - amort * v) * h;
+        p += v * h;
+        dt -= h;
+      }
       if (Math.abs(objetivo - p) < 0.002 && Math.abs(v) < 0.002) { p = objetivo; v = 0; anim = false; pintar(); return; }
       pintar();
       requestAnimationFrame(paso);
@@ -114,7 +120,7 @@
     function ir(o) {
       objetivo = o;
       if (sinMovimiento.matches) { p = o; pintar(); return; }
-      if (!anim) { anim = true; requestAnimationFrame(paso); }
+      if (!anim) { anim = true; requestAnimationFrame(function (ts) { tPrevio = ts; paso(ts); }); }
     }
 
     medir();
