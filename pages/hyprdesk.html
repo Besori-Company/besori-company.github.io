@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Panel de control nativo para Hyprland (Wayland): ajusta brillo, modo noche, monitores, opacidad y perfil sin editar archivos de configuración a mano. Gratis y con el código fuente disponible, para Linux.">
+    <meta name="description" content="Panel de control nativo para Hyprland (Wayland): ajusta brillo, modo noche, monitores, opacidad, apariencia y perfil sin editar archivos de configuración a mano. Gratis y con el código fuente disponible, para Linux.">
     <meta name="robots" content="index, follow">
     <meta name="google-site-verification" content="cvGdJkJWtKKVWp7WyuPua5V059hM9BCxacZXmlrNuiE">
     <meta property="og:title" content="Besori | HyprDesk – Panel de control para Hyprland">
-    <meta property="og:description" content="Panel de configuración nativo para Hyprland. Controla brillo, modo noche, monitores, opacidad y perfil de usuario.">
+    <meta property="og:description" content="Panel de configuración nativo para Hyprland. Controla brillo, modo noche, monitores, opacidad, apariencia y perfil de usuario.">
     <meta property="og:image" content="https://besoricompany.com/img/hyprdesk/Banner.png">
     <meta property="og:url" content="https://besoricompany.com/pages/hyprdesk.html">
     <meta property="og:type" content="website">
@@ -40,13 +40,13 @@
       "url": "https://besoricompany.com/pages/hyprdesk.html",
       "softwareVersion": "1.0.6",
       "license": "https://github.com/Besori-Company/HyprDesk/blob/main/LICENSE.md",
-      "description": "Panel de configuración nativo para Hyprland desarrollado en Rust con iced. Controla brillo, modo noche, monitores, opacidad de ventanas y perfil de usuario sin editar archivos de configuración.",
+      "description": "Panel de configuración nativo para Hyprland desarrollado en Rust con iced. Controla brillo, modo noche, monitores, opacidad de ventanas, apariencia y perfil de usuario sin editar archivos de configuración.",
       "image": "https://besoricompany.com/img/hyprdesk/Banner.png",
       "screenshot": [
-        { "@type": "ImageObject", "url": "https://besoricompany.com/img/hyprdesk/Brillo.webp", "caption": "HyprDesk: control de brillo por monitor en Hyprland" },
-        { "@type": "ImageObject", "url": "https://besoricompany.com/img/hyprdesk/Temperatura.webp", "caption": "HyprDesk: modo noche con temperatura de color ajustable" },
+        { "@type": "ImageObject", "url": "https://besoricompany.com/img/hyprdesk/Brillo.webp", "caption": "HyprDesk: brillo y modo noche con temperatura de color ajustable" },
         { "@type": "ImageObject", "url": "https://besoricompany.com/img/hyprdesk/Monitores.webp", "caption": "HyprDesk: gestión de monitores, resolución, posición y orientación" },
         { "@type": "ImageObject", "url": "https://besoricompany.com/img/hyprdesk/Opacidad.webp", "caption": "HyprDesk: ajuste de opacidad de ventanas" },
+        { "@type": "ImageObject", "url": "https://besoricompany.com/img/hyprdesk/Apariencia.webp", "caption": "HyprDesk: apariencia, bordes, degradados y colores del fondo de pantalla" },
         { "@type": "ImageObject", "url": "https://besoricompany.com/img/hyprdesk/Perfil.webp", "caption": "HyprDesk: perfil de usuario" }
       ],
       "downloadUrl": "https://github.com/Besori-Company/HyprDesk/releases/latest",
@@ -169,12 +169,16 @@
                         <span>Control de brillo por hardware</span>
                     </li>
                     <li>
-                        <span class="hd-requisitos__codes"><code>hyprsunset</code> / <code>wlsunset</code> / <code>gammastep</code> / <code>redshift</code></span>
-                        <span>Modo noche: Usa el que tengas instalado</span>
+                        <span class="hd-requisitos__codes"><code>hyprsunset</code> / <code>wlsunset</code></span>
+                        <span>Modo noche: Opcional, HyprDesk trae su propio daemon</span>
                     </li>
                     <li>
                         <code>hyprctl</code>
-                        <span>Monitores y opacidad: Incluido con Hyprland</span>
+                        <span>Monitores, opacidad y apariencia: Incluido con Hyprland</span>
+                    </li>
+                    <li>
+                        <span class="hd-requisitos__codes"><code>wallust</code> / <code>pywal</code></span>
+                        <span>Colores del fondo de pantalla en los bordes: Opcional</span>
                     </li>
                     <li>
                         <span class="hd-requisitos__codes"><code>hyprland.conf</code> / <code>hyprland.lua</code></span>
@@ -208,41 +212,23 @@
 
                 <div class="hd-feature">
                     <div class="hd-feature__media">
-                        <img src="/img/hyprdesk/Brillo.webp" alt="HyprDesk - Brillo" loading="lazy" decoding="async">
+                        <img src="/img/hyprdesk/Brillo.webp" alt="HyprDesk - Brillo y modo noche" loading="lazy" decoding="async">
                         <div class="hd-feature__media__zoom"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></div>
                     </div>
                     <div class="hd-feature__content">
                         <h3 class="hd-feature__titulo">
                             <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-                            Brillo
+                            Brillo y modo noche
                         </h3>
-                        <p class="hd-feature__desc">Ajusta el brillo de tu pantalla de manera más fácil y sencilla.</p>
+                        <p class="hd-feature__desc">Ajusta el brillo de tu pantalla y activa el modo noche para cuidar tu vista cuando cae el sol. Elige la calidez que prefieras para cada momento del día.</p>
                         <details class="hd-feature__details">
                             <summary>Detalles técnicos</summary>
-                            <div class="hd-feature__details__body">Compatible con brightnessctl (ajuste por hardware) y ajuste gamma por software. Detecta automáticamente el método disponible en tu sistema.</div>
+                            <div class="hd-feature__details__body">El brillo usa brightnessctl si tu equipo tiene retroiluminación y ajuste gamma por software en el resto, y detecta solo el método disponible. El modo noche va de 1000 a 6500 K y funciona sin instalar nada gracias al daemon propio de HyprDesk; si tienes hyprsunset lo usa, con wlsunset como alternativa. Los dos valores se restauran al iniciar sesión.</div>
                         </details>
                     </div>
                 </div>
 
                 <div class="hd-feature hd-feature--reverse">
-                    <div class="hd-feature__media">
-                        <img src="/img/hyprdesk/Temperatura.webp" alt="HyprDesk - Modo noche" loading="lazy" decoding="async">
-                        <div class="hd-feature__media__zoom"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></div>
-                    </div>
-                    <div class="hd-feature__content">
-                        <h3 class="hd-feature__titulo">
-                            <svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-                            Modo noche
-                        </h3>
-                        <p class="hd-feature__desc">Reduce la luz azul para cuidar tu vista en entornos con poca luz. Elige la calidez que más te convenga para cada momento del día.</p>
-                        <details class="hd-feature__details">
-                            <summary>Detalles técnicos</summary>
-                            <div class="hd-feature__details__body">Temperatura de color ajustable entre 1000 y 6500 K. Compatible con hyprsunset, wlsunset, gammastep y redshift; usa el que tengas instalado.</div>
-                        </details>
-                    </div>
-                </div>
-
-                <div class="hd-feature">
                     <div class="hd-feature__media">
                         <img src="/img/hyprdesk/Monitores.webp" alt="HyprDesk - Monitores" loading="lazy" decoding="async">
                         <div class="hd-feature__media__zoom"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></div>
@@ -252,15 +238,15 @@
                             <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
                             Monitores
                         </h3>
-                        <p class="hd-feature__desc">Organiza tus pantallas arrastrándolas a la posición que necesites. Configura resolución, frecuencia, orientación, escala y pantalla principal desde un único lugar.</p>
+                        <p class="hd-feature__desc">Organiza tus pantallas arrastrándolas: se pegan solas a los bordes y nunca se solapan. Configura resolución, frecuencia, escala, orientación y pantalla principal desde un único lugar.</p>
                         <details class="hd-feature__details">
                             <summary>Detalles técnicos</summary>
-                            <div class="hd-feature__details__body">Los cambios se aplican en vivo con hyprctl y se guardan en un archivo propio de HyprDesk (hyprdesk.conf o hyprdesk.lua, según tu configuración) para que persistan entre reinicios, sin reescribir tus archivos.</div>
+                            <div class="hd-feature__details__body">Los cambios se aplican en vivo con hyprctl y se guardan en un archivo propio de HyprDesk (hyprdesk.conf o hyprdesk.lua, según tu configuración) para que persistan entre reinicios, sin reescribir tus archivos. Si no confirmas un cambio, se revierte solo.</div>
                         </details>
                     </div>
                 </div>
 
-                <div class="hd-feature hd-feature--reverse">
+                <div class="hd-feature">
                     <div class="hd-feature__media">
                         <img src="/img/hyprdesk/Opacidad.webp" alt="HyprDesk - Opacidad" loading="lazy" decoding="async">
                         <div class="hd-feature__media__zoom"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></div>
@@ -270,10 +256,28 @@
                             <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 3v18"/></svg>
                             Opacidad
                         </h3>
-                        <p class="hd-feature__desc">Controla la transparencia de tus ventanas de forma global o por aplicación.</p>
+                        <p class="hd-feature__desc">Controla la transparencia de tus ventanas, de forma global o con un valor distinto para cada aplicación.</p>
                         <details class="hd-feature__details">
                             <summary>Detalles técnicos</summary>
                             <div class="hd-feature__details__body">Control independiente para ventanas activas e inactivas. Identificación de la aplicación por nombre de clase Wayland; seleccionable desde las ventanas abiertas o introduciendo el nombre manualmente.</div>
+                        </details>
+                    </div>
+                </div>
+
+                <div class="hd-feature hd-feature--reverse">
+                    <div class="hd-feature__media">
+                        <img src="/img/hyprdesk/Apariencia.webp" alt="HyprDesk - Apariencia" loading="lazy" decoding="async">
+                        <div class="hd-feature__media__zoom"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></div>
+                    </div>
+                    <div class="hd-feature__content">
+                        <h3 class="hd-feature__titulo">
+                            <svg viewBox="0 0 24 24"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"/><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/></svg>
+                            Apariencia
+                        </h3>
+                        <p class="hd-feature__desc">Cambia el aspecto de tu escritorio y míralo al momento en una vista previa: tema claro u oscuro, bordes, esquinas, espacio entre ventanas y efectos.</p>
+                        <details class="hd-feature__details">
+                            <summary>Detalles técnicos</summary>
+                            <div class="hd-feature__details__body">Bordes de un solo color o en degradado de hasta 4 colores con el ángulo que quieras. Con wallust o pywal, los bordes siguen la paleta de tu fondo de pantalla y se actualizan solos al cambiarlo, y puedes mezclarla con colores fijos. Incluye desenfoque, sombras, atenuado de ventanas inactivas y el tema claro/oscuro de las apps GTK y Qt.</div>
                         </details>
                     </div>
                 </div>
