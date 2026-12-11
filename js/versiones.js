@@ -70,10 +70,63 @@
         elegir(0);
     });
 
+    // ===== Versiones anteriores =====
+    const anteriores = document.querySelector('.hv-anteriores');
+    const entradas = [];
+
+    function elegirVersion(fila) {
+        entradas.forEach(e => {
+            const activa = e.fila === fila;
+            e.fila.open = activa;
+            e.boton.setAttribute('aria-current', String(activa));
+            if (activa) {
+                const lista = e.boton.parentElement;
+                const arriba = e.boton.offsetTop - lista.offsetTop;
+                if (arriba < lista.scrollTop || arriba + e.boton.offsetHeight > lista.scrollTop + lista.clientHeight) {
+                    lista.scrollTop = arriba - (lista.clientHeight - e.boton.offsetHeight) / 2;
+                }
+            }
+        });
+    }
+
+    if (anteriores) {
+        const filas = [...anteriores.querySelectorAll(':scope > .hv-fila')];
+        const indice = document.createElement('div');
+        indice.className = 'hv-indice__lista';
+        indice.setAttribute('role', 'group');
+        indice.setAttribute('aria-label', 'Versiones anteriores');
+        const panel = document.createElement('div');
+        panel.className = 'hv-indice__panel';
+
+        filas.forEach(fila => {
+            const boton = document.createElement('button');
+            boton.type = 'button';
+            boton.className = 'hv-indice__item';
+            boton.setAttribute('aria-controls', fila.id);
+            boton.innerHTML = `${fila.querySelector('.hv-version__numero').textContent.trim()}<span>${fila.querySelector('time').textContent}</span>`;
+            boton.addEventListener('click', () => {
+                elegirVersion(fila);
+                history.replaceState(null, '', `#${fila.id}`);
+            });
+            fila.querySelector('summary').addEventListener('click', e => e.preventDefault());
+            entradas.push({ boton, fila });
+            indice.appendChild(boton);
+            panel.appendChild(fila);
+        });
+
+        anteriores.append(indice, panel);
+        anteriores.classList.add('hv-indice');
+        elegirVersion(filas[0]);
+    }
+
     function abrirAncla() {
         const id = decodeURIComponent(location.hash.slice(1));
         const destino = id && document.getElementById(id);
-        if (destino && destino.tagName === 'DETAILS') {
+        if (!destino) return;
+        if (entradas.some(e => e.fila === destino)) {
+            elegirVersion(destino);
+            anteriores.scrollIntoView({ block: 'start' });
+        } else if (destino.tagName === 'DETAILS') {
             destino.open = true;
             destino.scrollIntoView({ block: 'start' });
         }

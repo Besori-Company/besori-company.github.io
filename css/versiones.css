@@ -80,19 +80,41 @@
 }
 
 .hv-version__numero {
+    --hv-marca: #3577b1;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
     font-family: "Nunito", sans-serif;
-    font-size: 1.6rem;
+    font-size: 1.5rem;
     font-weight: 800;
     letter-spacing: 0.01em;
     line-height: 1;
-    color: var(--blanco);
-    background: var(--azul);
-    padding: 0.7rem 1.4rem;
+    color: var(--negro);
+    padding: 0.6rem 1.3rem 0.6rem 1.1rem;
     border-radius: 50px;
+    background: rgba(255, 255, 255, 0.58);
+    backdrop-filter: blur(32px) saturate(180%) brightness(1.04);
+    -webkit-backdrop-filter: blur(32px) saturate(180%) brightness(1.04);
+    border: 1px solid rgba(255, 255, 255, 0.62);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.80), 0 4px 16px rgba(0, 0, 0, 0.06);
+}
+
+.hv-version__numero::before {
+    --hv-icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z'/%3E%3Ccircle cx='7.5' cy='7.5' r='1.2' fill='%23000'/%3E%3C/svg%3E");
+    content: "";
+    flex-shrink: 0;
+    width: 1.3rem;
+    height: 1.3rem;
+    background-color: var(--hv-marca);
+    -webkit-mask: var(--hv-icono) center / contain no-repeat;
+    mask: var(--hv-icono) center / contain no-repeat;
 }
 
 .hv-version--ultima .hv-version__numero {
-    background: #f59324;
+    --hv-marca: #ff8c00;
+    font-size: 1.4rem;
+    line-height: 1.6;
+    padding: calc(0.8rem + 1px) 1.8rem calc(0.8rem + 1px) 1.6rem;
 }
 
 .hv-version .tool-card__desc {
@@ -246,6 +268,111 @@
     border-radius: 0.4rem;
 }
 
+/* ==================== ÍNDICE DE VERSIONES ANTERIORES ==================== */
+.hv-anteriores.hv-indice {
+    display: grid;
+    grid-template-columns: 20rem minmax(0, 1fr);
+    gap: 2.4rem;
+    align-items: start;
+    padding: 1.8rem 2.6rem 1.8rem 1.8rem;
+    scroll-margin-top: 9rem;
+}
+
+.hv-indice__lista {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    max-height: 42rem;
+    overflow-y: auto;
+    padding: 0.8rem;
+    border-radius: 1.2rem;
+    background: rgba(255, 255, 255, 0.58);
+    border: 1px solid rgba(255, 255, 255, 0.62);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.80), 0 4px 16px rgba(0, 0, 0, 0.06);
+    scrollbar-width: thin;
+    scrollbar-color: rgba(53, 119, 177, 0.3) transparent;
+}
+
+.hv-indice__item {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.7rem 1.2rem;
+    border: none;
+    border-radius: 50px;
+    background: transparent;
+    font-family: "Nunito", sans-serif;
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--negro);
+    text-align: left;
+    cursor: pointer;
+    transition: background var(--transicion), color var(--transicion);
+}
+
+.hv-indice__item span {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--negro_claro);
+    white-space: nowrap;
+}
+
+.hv-indice__item:hover {
+    background: rgba(255, 255, 255, 0.7);
+}
+
+.hv-indice__item[aria-current="true"] {
+    background: var(--negro);
+    color: var(--blanco);
+}
+
+.hv-indice__item[aria-current="true"] span {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.hv-indice__panel {
+    min-width: 0;
+}
+
+.hv-indice .hv-fila:not([open]) {
+    display: none;
+}
+
+.hv-indice .hv-fila + .hv-fila {
+    border-top: none;
+}
+
+.hv-indice .hv-fila__resumen {
+    padding-top: 0.4rem;
+    cursor: default;
+    user-select: auto;
+}
+
+.hv-indice .hv-fila__resumen {
+    flex-wrap: wrap;
+    gap: 1rem 1.6rem;
+}
+
+.hv-indice .hv-fila__fecha {
+    margin-left: auto;
+}
+
+.hv-indice .hv-fila__texto {
+    order: 3;
+    flex-basis: 100%;
+    white-space: normal;
+}
+
+.hv-indice .hv-fila__boton {
+    display: none;
+}
+
+.hv-indice .hv-fila__cuerpo {
+    padding-bottom: 0.4rem;
+}
+
 /* ==================== TERMINAL DE INSTALACIÓN ==================== */
 .hv-instalar .hd-install__terminal {
     box-shadow: 0 10px 28px rgba(20, 30, 45, 0.16);
@@ -296,8 +423,6 @@
     font-size: 1.3rem;
     line-height: 1.8;
     padding: 1.4rem 1.6rem;
-    white-space: pre-wrap;
-    word-break: break-all;
 }
 
 .hv-instalar__nota {
@@ -311,6 +436,23 @@
 @media (max-width: 500px) {
     .hv-anteriores {
         padding: 0.4rem 1.6rem;
+    }
+
+    .hv-anteriores.hv-indice {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.4rem;
+        padding: 1.4rem 1.6rem;
+    }
+
+    .hv-indice__lista {
+        flex-direction: row;
+        max-height: none;
+        overflow-x: auto;
+        overflow-y: hidden;
+    }
+
+    .hv-indice__item span {
+        display: none;
     }
 
     .hv-fila__resumen {
