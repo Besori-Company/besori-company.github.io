@@ -1,0 +1,369 @@
+/* ==================== HYPRDESK · VERSIONES ==================== */
+
+.hv-seccion--final {
+    border-bottom-left-radius: var(--radio_grande);
+    border-bottom-right-radius: var(--radio_grande);
+}
+
+.hv-lista {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.8rem;
+}
+
+/* ==================== TARJETA DE VERSIÓN ==================== */
+.hv-version {
+    max-width: 900px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    scroll-margin-top: 9rem;
+    overflow: visible;
+}
+
+.tool-card.hv-version {
+    background: color-mix(in srgb, #d9e9f8 85%, #fff);
+}
+
+.tool-card.hv-version--ultima {
+    background: color-mix(in srgb, #ffe3c2 70%, #fff);
+}
+
+.hv-version__cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.2rem 2rem;
+}
+
+.hv-version__lado {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.hv-version__lado .hd-hero__btn {
+    font-size: 1.4rem;
+    padding: 0.8rem 1.8rem;
+}
+
+.hv-version__lado {
+    align-items: stretch;
+}
+
+.hv-version__lado .tech-badge {
+    font-size: 1.4rem;
+    font-weight: 700;
+    padding: 0 1.8rem;
+    border-radius: 50px;
+}
+
+.hv-version__titulo {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    margin: 0;
+    padding: 0;
+}
+
+.hv-version__logo {
+    height: 8rem;
+    width: auto;
+    display: block;
+    margin-left: -1.2rem;
+}
+
+.hv-version--ultima .hv-version__logo {
+    height: 9rem;
+}
+
+.hv-version__numero {
+    font-family: "Nunito", sans-serif;
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+    line-height: 1;
+    color: var(--blanco);
+    background: var(--azul);
+    padding: 0.7rem 1.4rem;
+    border-radius: 50px;
+}
+
+.hv-version--ultima .hv-version__numero {
+    background: #f59324;
+}
+
+.hv-version .tool-card__desc {
+    max-width: none;
+}
+
+.hv-version__notas {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.hv-cambios {
+    margin: 0;
+    padding-left: 2rem;
+    font-size: 1.5rem;
+    line-height: 1.6;
+    color: var(--negro_claro);
+}
+
+.hv-cambios li {
+    margin: 0.25rem 0;
+}
+
+.hv-version :not(pre) > code {
+    font-size: 0.9em;
+    background: rgba(53, 119, 177, 0.1);
+    color: #2a5e94;
+    padding: 0.1rem 0.45rem;
+    border-radius: 0.4rem;
+}
+
+/* ==================== VERSIONES ANTERIORES ==================== */
+.hv-anteriores {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0.8rem 2.6rem;
+    background: color-mix(in srgb, #d9e9f8 85%, #fff);
+    border-radius: var(--radio_grande);
+}
+
+.hv-fila {
+    scroll-margin-top: 9rem;
+}
+
+.hv-fila + .hv-fila {
+    border-top: 1px solid rgba(53, 119, 177, 0.15);
+}
+
+.hv-fila__resumen {
+    display: flex;
+    align-items: center;
+    gap: 1.6rem;
+    padding: 1.4rem 0;
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+}
+
+.hv-fila__resumen::-webkit-details-marker {
+    display: none;
+}
+
+.hv-fila__titulo {
+    margin: 0;
+    flex-shrink: 0;
+}
+
+.hv-oculto {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+.hv-fila__texto {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: 1.55rem;
+    color: var(--negro);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.hv-fila[open] .hv-fila__texto {
+    white-space: normal;
+}
+
+.hv-fila__fecha {
+    flex-shrink: 0;
+}
+
+.hv-fila__boton {
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 3.4rem;
+    height: 3.4rem;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.58);
+    border: 1px solid rgba(255, 255, 255, 0.62);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.80), 0 4px 16px rgba(0, 0, 0, 0.06);
+    transition: background var(--transicion), transform var(--transicion), box-shadow var(--transicion);
+}
+
+.hv-fila__resumen:hover .hv-fila__boton {
+    background: rgba(255, 255, 255, 0.9);
+    transform: translateY(-1px);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1), 0 6px 20px rgba(0, 0, 0, 0.10);
+}
+
+.hv-fila__chevron {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: var(--negro);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform var(--transicion);
+}
+
+.hv-fila[open] .hv-fila__chevron {
+    transform: rotate(180deg);
+}
+
+.hv-fila__cuerpo {
+    display: flex;
+    flex-direction: column;
+    gap: 1.4rem;
+    padding: 0 0 2.2rem;
+}
+
+.hv-fila__descarga {
+    display: flex;
+}
+
+.hv-fila__descarga .hd-hero__btn {
+    font-size: 1.4rem;
+    padding: 0.8rem 1.8rem;
+}
+
+.hv-fila :not(pre) > code {
+    font-size: 0.9em;
+    background: rgba(53, 119, 177, 0.1);
+    color: #2a5e94;
+    padding: 0.1rem 0.45rem;
+    border-radius: 0.4rem;
+}
+
+/* ==================== TERMINAL DE INSTALACIÓN ==================== */
+.hv-instalar .hd-install__terminal {
+    box-shadow: 0 10px 28px rgba(20, 30, 45, 0.16);
+}
+
+.hv-instalar .hd-install__topbar {
+    gap: 1rem;
+}
+
+.hv-pestanas {
+    flex: 1 1 auto;
+    display: flex;
+    gap: 0.3rem;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.hv-pestanas::-webkit-scrollbar {
+    display: none;
+}
+
+.hv-pestana {
+    flex-shrink: 0;
+    font-family: "Nunito", sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #8b949e;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 50px;
+    padding: 0.25rem 0.9rem;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.hv-pestana:hover {
+    color: #e6edf3;
+}
+
+.hv-pestana[aria-selected="true"] {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.12);
+}
+
+.hv-instalar .hd-install__code {
+    font-size: 1.3rem;
+    line-height: 1.8;
+    padding: 1.4rem 1.6rem;
+    white-space: pre-wrap;
+    word-break: break-all;
+}
+
+.hv-instalar__nota {
+    margin: 0.6rem 0.4rem 0;
+    font-size: 1.3rem;
+    color: var(--negro_claro);
+    min-height: 1.6em;
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 500px) {
+    .hv-anteriores {
+        padding: 0.4rem 1.6rem;
+    }
+
+    .hv-fila__resumen {
+        flex-wrap: wrap;
+        gap: 0.8rem 1.2rem;
+    }
+
+    .hv-fila__texto {
+        order: 3;
+        flex-basis: 100%;
+        white-space: normal;
+        font-size: 1.45rem;
+    }
+
+    .hv-fila__boton {
+        margin-left: auto;
+    }
+
+    .hv-fila__descarga .hd-descargas {
+        flex: 1;
+    }
+
+    .hv-fila__descarga .hd-hero__btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .hv-version__logo {
+        height: 6.2rem;
+    }
+
+    .hv-version--ultima .hv-version__logo {
+        height: 7rem;
+    }
+
+    .hv-version__numero {
+        font-size: 1.4rem;
+    }
+
+    .hv-instalar .hd-install__dots {
+        display: none;
+    }
+
+    .hv-version__lado {
+        width: 100%;
+    }
+
+    .hv-version__lado .hd-descargas {
+        flex: 1;
+    }
+
+    .hv-version__lado .hd-hero__btn {
+        width: 100%;
+        justify-content: center;
+    }
+}

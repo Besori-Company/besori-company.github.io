@@ -26,6 +26,7 @@ CONFIG = {
     "index.html":          ("monthly", "1.0"),
     "pages/catalogo.html": ("monthly", "0.9"),
     "pages/hyprdesk.html": ("monthly", "0.9"),
+    "pages/hyprdesk-versiones.html": ("weekly", "0.8"),
     "pages/nosotros.html": ("monthly", "0.8"),
     "pages/terms.html":    ("yearly",  "0.3"),
 }

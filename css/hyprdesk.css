@@ -822,3 +822,58 @@
         gap: 0.3rem;
     }
 }
+
+/* ==================== BOTÓN VERSIONES ==================== */
+.hd-versiones-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: calc(1rem + 2px) calc(2.2rem + 2px);
+    border: none;
+    border-radius: 50px;
+    background: var(--azul);
+    color: var(--blanco);
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: inherit;
+    text-decoration: none;
+    width: fit-content;
+    margin-left: auto;
+    --brota-flecha: var(--blanco);
+}
+
+.hd-versiones-btn:not(.brota--lista) > svg {
+    display: none;
+}
+
+@media (max-width: 500px) {
+    .hd-hero__acciones .hd-versiones-btn {
+        width: 100%;
+        margin-left: 0;
+        gap: 0.7rem;
+        background: var(--azul) !important;
+    }
+
+    .hd-versiones-btn .brota__forma {
+        display: none;
+    }
+
+    .hd-versiones-btn.brota--lista::after {
+        display: none;
+    }
+
+    .hd-versiones-btn .brota__flecha {
+        position: static;
+        order: -1;
+        width: 17px !important;
+        height: 17px !important;
+        opacity: 1;
+        transform: none;
+    }
+
+    .hd-versiones-btn .brota__flecha svg {
+        width: 100%;
+        height: 100%;
+        stroke-width: 2;
+    }
+}

@@ -36,58 +36,54 @@ lightbox.addEventListener('click', e => { if (e.target !== lbImg) cerrarLightbox
 lightbox.querySelector('.hd-lightbox__cerrar').addEventListener('click', cerrarLightbox);
 document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrarLightbox(); });
 
-const descargas = document.querySelector('.hd-descargas');
-const descargasToggle = descargas.querySelector('.hd-descargas__toggle');
-const descargasMenu = descargas.querySelector('.hd-descargas__menu');
+document.querySelectorAll('.hd-descargas').forEach(descargas => {
+    const toggle = descargas.querySelector('.hd-descargas__toggle');
+    const menu = descargas.querySelector('.hd-descargas__menu');
+    if (!toggle || !menu) return;
 
-document.body.appendChild(descargasMenu);
+    document.body.appendChild(menu);
 
-function colocarDescargas() {
-    const r = descargasToggle.getBoundingClientRect();
-    descargasMenu.style.top = `${r.bottom + 8}px`;
-    descargasMenu.style.left = `${r.left}px`;
-    descargasMenu.style.minWidth = `${r.width}px`;
-}
+    const abierto = () => descargas.classList.contains('is-open');
 
-function abrirDescargas(abrir) {
-    if (abrir) colocarDescargas();
-    descargas.classList.toggle('is-open', abrir);
-    descargasMenu.classList.toggle('is-open', abrir);
-    descargasToggle.setAttribute('aria-expanded', abrir ? 'true' : 'false');
-}
+    function colocar() {
+        const r = toggle.getBoundingClientRect();
+        menu.style.top = `${r.bottom + 8}px`;
+        menu.style.left = `${Math.min(r.left, window.innerWidth - menu.offsetWidth - 16)}px`;
+        menu.style.minWidth = `${r.width}px`;
+    }
 
-function cerrarDescargas() {
-    abrirDescargas(false);
-}
+    function abrir(si) {
+        descargas.classList.toggle('is-open', si);
+        menu.classList.toggle('is-open', si);
+        toggle.setAttribute('aria-expanded', si ? 'true' : 'false');
+        if (si) colocar();
+    }
 
-descargasToggle.addEventListener('click', e => {
-    e.stopPropagation();
-    abrirDescargas(!descargas.classList.contains('is-open'));
+    toggle.addEventListener('click', e => {
+        e.stopPropagation();
+        abrir(!abierto());
+    });
+
+    document.addEventListener('click', e => {
+        if (abierto() && !descargas.contains(e.target) && !menu.contains(e.target)) abrir(false);
+    });
+
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && abierto()) abrir(false); });
+
+    window.addEventListener('scroll', () => { if (abierto()) colocar(); }, { passive: true });
+    window.addEventListener('resize', () => { if (abierto()) colocar(); });
+
+    menu.querySelectorAll('.hd-descargas__item').forEach(item => {
+        item.addEventListener('click', () => abrir(false));
+    });
 });
 
-document.addEventListener('click', e => {
-    if (!descargas.contains(e.target) && !descargasMenu.contains(e.target)) cerrarDescargas();
-});
-
-document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrarDescargas(); });
-
-window.addEventListener('scroll', () => {
-    if (descargas.classList.contains('is-open')) colocarDescargas();
-}, { passive: true });
-
-window.addEventListener('resize', () => {
-    if (descargas.classList.contains('is-open')) colocarDescargas();
-});
-
-descargasMenu.querySelectorAll('.hd-descargas__item').forEach(item => {
-    item.addEventListener('click', cerrarDescargas);
-});
-
-const copyBtn = document.querySelector('.hd-install__copy');
-copyBtn.addEventListener('click', () => {
-    const text = document.querySelector('.hd-install__code code').textContent;
-    navigator.clipboard.writeText(text).then(() => {
-        copyBtn.classList.add('copied');
-        setTimeout(() => copyBtn.classList.remove('copied'), 2000);
+document.querySelectorAll('.hd-install__copy').forEach(boton => {
+    boton.addEventListener('click', () => {
+        const code = boton.closest('.hd-install__terminal').querySelector('.hd-install__code code');
+        navigator.clipboard.writeText(code.textContent).then(() => {
+            boton.classList.add('copied');
+            setTimeout(() => boton.classList.remove('copied'), 2000);
+        });
     });
 });
