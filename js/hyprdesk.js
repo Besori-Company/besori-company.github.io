@@ -47,11 +47,12 @@ document.querySelectorAll('.hd-descargas').forEach(descargas => {
 
     let haciaArriba = false;
 
-    // Se abre hacia arriba si abajo no cabe y arriba hay más sitio
+    // En versiones anteriores se abre hacia arriba si abajo no cabe
     function elegirLado() {
         const r = toggle.getBoundingClientRect();
         const abajo = window.innerHeight - r.bottom;
-        haciaArriba = abajo < menu.offsetHeight + 16 && r.top > abajo;
+        haciaArriba = descargas.closest('.hv-fila') !== null
+            && abajo < menu.offsetHeight + 16 && r.top > abajo;
     }
 
     function colocar() {
