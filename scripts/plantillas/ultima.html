@@ -1,0 +1,59 @@
+                <article class="tool-card hyprdesk hv-version hv-version--ultima" id="{{ANCLA}}">
+                    <div class="hv-version__cabecera">
+                        <h3 class="hv-version__titulo">
+                            <img class="hv-version__logo" src="/img/hyprdesk/hyprdesk.webp" alt="HyprDesk" loading="lazy" decoding="async">
+                            <span class="hv-version__numero">{{TAG}}</span>
+                        </h3>
+                        <div class="hv-version__lado">
+                            <span class="tech-badge"><time datetime="{{FECHA_ISO}}">{{FECHA}}</time></span>
+                            <div class="hd-descargas">
+                                <button type="button" class="hd-hero__btn hd-descargas__toggle" aria-expanded="false" aria-haspopup="true" aria-controls="hd-descargas-{{ANCLA}}">
+                                    <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                                    Descargar {{TAG}}
+                                    <svg class="hd-descargas__chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                                </button>
+                                <div class="hd-descargas__menu" id="hd-descargas-{{ANCLA}}" role="menu">
+                                    <p class="hd-descargas__grupo">Binarios</p>
+                                    <a class="hd-descargas__item" role="menuitem" href="https://github.com/Besori-Company/HyprDesk/releases/download/{{TAG}}/hyprdesk-linux-x86_64" download>
+                                        <span class="hd-descargas__ico"><svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg></span>
+                                        <span class="hd-descargas__txt">
+                                            <span class="hd-descargas__nombre">hyprdesk-linux-x86_64</span>
+                                            <span class="hd-descargas__archivo">Intel y AMD de 64 bits</span>
+                                        </span>
+                                        <span class="hd-descargas__peso">{{PESO hyprdesk-linux-x86_64}}</span>
+                                    </a>
+                                    <a class="hd-descargas__item" role="menuitem" href="https://github.com/Besori-Company/HyprDesk/releases/download/{{TAG}}/hyprdesk-linux-aarch64" download>
+                                        <span class="hd-descargas__ico"><svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg></span>
+                                        <span class="hd-descargas__txt">
+                                            <span class="hd-descargas__nombre">hyprdesk-linux-aarch64</span>
+                                            <span class="hd-descargas__archivo">ARM de 64 bits</span>
+                                        </span>
+                                        <span class="hd-descargas__peso">{{PESO hyprdesk-linux-aarch64}}</span>
+                                    </a>
+                                    <p class="hd-descargas__grupo">Paquetes</p>
+                                    <a class="hd-descargas__item" role="menuitem" href="https://github.com/Besori-Company/HyprDesk/releases/download/{{TAG}}/hyprdesk_amd64.deb" download>
+                                        <span class="hd-descargas__ico"><svg viewBox="0 0 24 24"><path d="M20.5 15.5v-7a1.8 1.8 0 0 0-.9-1.56l-6.7-3.85a1.8 1.8 0 0 0-1.8 0L4.4 6.94A1.8 1.8 0 0 0 3.5 8.5v7a1.8 1.8 0 0 0 .9 1.56l6.7 3.85a1.8 1.8 0 0 0 1.8 0l6.7-3.85a1.8 1.8 0 0 0 .9-1.56z"/><path d="M3.8 7.4 12 12.1l8.2-4.7M12 21.2V12.1"/></svg></span>
+                                        <span class="hd-descargas__txt">
+                                            <span class="hd-descargas__nombre">hyprdesk_amd64.deb</span>
+                                            <span class="hd-descargas__archivo">Debian, Ubuntu y derivadas</span>
+                                        </span>
+                                        <span class="hd-descargas__peso">{{PESO hyprdesk_amd64.deb}}</span>
+                                    </a>
+                                    <a class="hd-descargas__item" role="menuitem" href="https://github.com/Besori-Company/HyprDesk/releases/download/{{TAG}}/hyprdesk_x86_64.rpm" download>
+                                        <span class="hd-descargas__ico"><svg viewBox="0 0 24 24"><path d="M20.5 15.5v-7a1.8 1.8 0 0 0-.9-1.56l-6.7-3.85a1.8 1.8 0 0 0-1.8 0L4.4 6.94A1.8 1.8 0 0 0 3.5 8.5v7a1.8 1.8 0 0 0 .9 1.56l6.7 3.85a1.8 1.8 0 0 0 1.8 0l6.7-3.85a1.8 1.8 0 0 0 .9-1.56z"/><path d="M3.8 7.4 12 12.1l8.2-4.7M12 21.2V12.1"/></svg></span>
+                                        <span class="hd-descargas__txt">
+                                            <span class="hd-descargas__nombre">hyprdesk_x86_64.rpm</span>
+                                            <span class="hd-descargas__archivo">Fedora, openSUSE y derivadas</span>
+                                        </span>
+                                        <span class="hd-descargas__peso">{{PESO hyprdesk_x86_64.rpm}}</span>
+                                    </a>
+                                    <a class="hd-descargas__todas" href="https://github.com/Besori-Company/HyprDesk/releases/tag/{{TAG}}" target="_blank" rel="noopener">Ver la {{TAG}} en GitHub</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hv-version__notas">
+                        <p class="tool-card__desc">{{RESUMEN}}</p>
+{{CAMBIOS}}                    </div>
+                    <div class="hv-instalar" data-version="{{TAG}}" data-ultima></div>
+                </article>
