@@ -45,9 +45,18 @@ document.querySelectorAll('.hd-descargas').forEach(descargas => {
 
     const abierto = () => descargas.classList.contains('is-open');
 
+    let haciaArriba = false;
+
+    // Se abre hacia arriba si abajo no cabe y arriba hay más sitio
+    function elegirLado() {
+        const r = toggle.getBoundingClientRect();
+        const abajo = window.innerHeight - r.bottom;
+        haciaArriba = abajo < menu.offsetHeight + 16 && r.top > abajo;
+    }
+
     function colocar() {
         const r = toggle.getBoundingClientRect();
-        menu.style.top = `${r.bottom + 8}px`;
+        menu.style.top = `${haciaArriba ? r.top - menu.offsetHeight - 8 : r.bottom + 8}px`;
         menu.style.left = `${Math.min(r.left, window.innerWidth - menu.offsetWidth - 16)}px`;
         menu.style.minWidth = `${r.width}px`;
     }
@@ -56,7 +65,10 @@ document.querySelectorAll('.hd-descargas').forEach(descargas => {
         descargas.classList.toggle('is-open', si);
         menu.classList.toggle('is-open', si);
         toggle.setAttribute('aria-expanded', si ? 'true' : 'false');
-        if (si) colocar();
+        if (si) {
+            elegirLado();
+            colocar();
+        }
     }
 
     toggle.addEventListener('click', e => {
@@ -71,7 +83,11 @@ document.querySelectorAll('.hd-descargas').forEach(descargas => {
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && abierto()) abrir(false); });
 
     window.addEventListener('scroll', () => { if (abierto()) colocar(); }, { passive: true });
-    window.addEventListener('resize', () => { if (abierto()) colocar(); });
+    window.addEventListener('resize', () => {
+        if (!abierto()) return;
+        elegirLado();
+        colocar();
+    });
 
     menu.querySelectorAll('.hd-descargas__item').forEach(item => {
         item.addEventListener('click', () => abrir(false));

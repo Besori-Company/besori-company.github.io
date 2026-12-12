@@ -433,7 +433,7 @@
 }
 
 /* ==================== RESPONSIVE ==================== */
-@media (max-width: 500px) {
+@media (max-width: 590px) {
     .hv-anteriores {
         padding: 0.4rem 1.6rem;
     }
@@ -449,6 +449,7 @@
         max-height: none;
         overflow-x: auto;
         overflow-y: hidden;
+        scrollbar-width: none;
     }
 
     .hv-indice__item span {
@@ -493,7 +494,12 @@
     }
 
     .hv-instalar .hd-install__dots {
-        display: none;
+        gap: 0.4rem;
+    }
+
+    .hv-instalar .hd-install__dots span {
+        width: 8px;
+        height: 8px;
     }
 
     .hv-version__lado {

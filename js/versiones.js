@@ -85,6 +85,10 @@
                 if (arriba < lista.scrollTop || arriba + e.boton.offsetHeight > lista.scrollTop + lista.clientHeight) {
                     lista.scrollTop = arriba - (lista.clientHeight - e.boton.offsetHeight) / 2;
                 }
+                const izquierda = e.boton.offsetLeft - lista.offsetLeft;
+                if (izquierda < lista.scrollLeft || izquierda + e.boton.offsetWidth > lista.scrollLeft + lista.clientWidth) {
+                    lista.scrollLeft = izquierda - (lista.clientWidth - e.boton.offsetWidth) / 2;
+                }
             }
         });
     }
