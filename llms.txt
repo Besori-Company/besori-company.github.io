@@ -10,7 +10,7 @@
 
 ## Productos
 
-- **HyprDesk by Besori**: panel de configuración nativo para Hyprland (Wayland), desarrollado en Rust con iced. Controla brillo, modo noche, monitores (incluido replicar pantallas), opacidad de ventanas, apariencia (tema GTK/Qt, bordes, colores del fondo con wallust o pywal) y perfil de usuario sin editar archivos de configuración. Historial de versiones: https://besoricompany.com/pages/hyprdesk-versiones.html. Compatible con configuraciones de Hyprland en hyprland.conf y hyprland.lua. Disponible (v1.1.2): https://besoricompany.com/pages/hyprdesk.html
+- **HyprDesk by Besori**: panel de configuración nativo para Hyprland (Wayland), desarrollado en Rust con iced. Controla brillo, modo noche, monitores (incluido replicar pantallas), opacidad de ventanas, apariencia (tema GTK/Qt, bordes, colores del fondo con wallust o pywal) y perfil de usuario sin editar archivos de configuración. Historial de versiones: https://besoricompany.com/pages/hyprdesk-versiones.html. Compatible con configuraciones de Hyprland en hyprland.conf y hyprland.lua. Disponible (v1.1.3): https://besoricompany.com/pages/hyprdesk.html
 - **Besori Cloud**: gestor de archivos con interfaz web. Permite almacenar y organizar archivos en tus propios equipos o servidores. Actualmente en desarrollo.
 - **Kael**: orquestador y agente de modelos de inteligencia artificial, tanto locales como online, con control de ventanas y sistema. Actualmente en desarrollo.
 
