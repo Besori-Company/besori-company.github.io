@@ -1146,7 +1146,7 @@ section {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 1.6rem 0.8rem 0.4rem;
+    padding: 3rem 0.8rem 1.4rem;
     gap: 2rem;
 }
 
