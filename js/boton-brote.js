@@ -73,11 +73,14 @@
 
     var izq = b.classList.contains('brota--izq');
     var grad = svg.querySelector('linearGradient'), st = grad.querySelectorAll('stop'), path = svg.querySelector('path');
+    var carta = b.closest('.canal-naipe');
     var m = {}, p = 0, v = 0, objetivo = 0, anim = false, recogiendo = false;
 
     function medir() {
       var H = b.offsetHeight, W = b.offsetWidth;
       m.H = H; m.R = H / 2; m.W = W; m.cy = M + H / 2; m.g0 = H * 0.1; m.gF = H * 0.28;
+      m.cabe = !carta || b.offsetLeft + W + m.gF + H + 8 <= carta.clientWidth;
+      b.classList.toggle('brota--sin-sitio', !m.cabe);
       var ancho = W + m.gF + H + 20;
       svg.setAttribute('width', n(ancho + 2 * M));
       svg.setAttribute('height', n(H + 2 * M));
@@ -94,16 +97,17 @@
 
     function pintar() {
       var R = m.R;
-      var a = lim(p / 0.4), c = suave(lim((p - 0.5) / 0.5));
+      var t = m.cabe ? p : 0;
+      var a = lim(t / 0.4), c = suave(lim((t - 0.5) / 0.5));
       var r = R * (suave(a) + 0.08 * Math.sin(Math.PI * a));
       var hueco = m.g0 + (m.gF - m.g0) * c;
       var cuello = r > 0.5 ? Math.min(R, r) * 0.42 * suave(a) * (1 - c / 0.7) : 0;
-      var f = suave(lim((p - 0.3) / 0.45));
+      var f = suave(lim((t - 0.3) / 0.45));
       if (recogiendo) {
-        r = R * suave(lim(p / 0.85));
+        r = R * suave(lim(t / 0.85));
         hueco = m.gF + (R - r) * 0.5;
         cuello = 0;
-        f = suave(lim((p - 0.25) / 0.6));
+        f = suave(lim((t - 0.25) / 0.6));
       }
       var piezas = [{ xl: M + R, xr: M + m.W - R, r: R }];
       if (r > 0.3) piezas.push({ xl: M + m.W + hueco + r, xr: M + m.W + hueco + r, r: r });

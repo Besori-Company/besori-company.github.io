@@ -883,6 +883,10 @@ section {
   height: 100%;
 }
 
+.brota--sin-sitio::after {
+  display: none;
+}
+
 .brota__forma {
   position: absolute;
   top: -10px;
@@ -1243,7 +1247,6 @@ section {
     box-sizing: border-box;
     padding: 3.2rem 3.5rem 4.5rem;
     color: var(--blanco);
-    /* Los mismos tonos de la carta, sin el más claro */
     background: linear-gradient(135deg, var(--f2) 0%, var(--f3) 100%);
     border-radius: var(--radio_grande);
     text-align: left;
@@ -1403,7 +1406,6 @@ section {
     cursor: pointer;
 }
 
-/* Asoma lo justo para enseñar su icono */
 .canal-naipe:not([data-pos="0"]):hover {
     --asoma: 2.8rem;
 }
@@ -2081,7 +2083,7 @@ section {
     
     .canales-mesa {
         --paso: 2.2rem;
-        --h: 36rem;
+        --h: 30rem;
         padding: 2.4rem 1.6rem 2.4rem;
         display: flex;
         flex-direction: column;
@@ -2128,9 +2130,9 @@ section {
     }
 
     .canal-naipe__cabeza {
-        flex-direction: column;
-        align-items: flex-start;
+        flex-wrap: wrap;
         gap: 1.2rem;
+        margin-right: -2.4rem;
     }
 
     .canal-naipe__ico {
@@ -2199,6 +2201,10 @@ section {
 }
 
 @media (max-width: 380px) {
+    .canales-mesa {
+        --h: 34rem;
+    }
+
     .inicio_imagen {
         width: 90%;
         max-width: 35rem;
@@ -2238,6 +2244,10 @@ section {
 @media (max-width: 345px) {
     .canal-naipe {
         padding: 1.6rem 1.4rem;
+    }
+
+    .canal-naipe__cabeza {
+        margin-right: 0;
     }
 
     .canal-naipe__handle,
