@@ -1201,43 +1201,53 @@ section {
     overflow: hidden;
 }
 
+@property --f1 { syntax: '<color>'; inherits: true; initial-value: #4e5865; }
+@property --f2 { syntax: '<color>'; inherits: true; initial-value: #434c58; }
+@property --f3 { syntax: '<color>'; inherits: true; initial-value: #3a424d; }
+
 [data-canal="github"] {
     --c: #24292f;
-    --fondo: linear-gradient(135deg, #434b58 0%, #24292f 48%, #15181c 100%);
-    --tinte: #d6deeb;
+    --f1: #4e5865;
+    --f2: #434c58;
+    --f3: #3a424d;
 }
 
 [data-canal="instagram"] {
     --c: #d62976;
-    --fondo: linear-gradient(135deg, #f24f8b 0%, #d62976 45%, #a8298f 100%);
-    --tinte: #f6d9d6;
+    --f1: #dd4780;
+    --f2: #d13b74;
+    --f3: #c0346f;
 }
 
 [data-canal="x"] {
     --c: #0a0a0a;
-    --fondo: linear-gradient(135deg, #3a3c42 0%, #111214 48%, #000 100%);
-    --tinte: #dddfe4;
+    --f1: #303236;
+    --f2: #27282c;
+    --f3: #1f2023;
 }
 
 [data-canal="reddit"] {
     --c: #e23d00;
-    --fondo: linear-gradient(135deg, #ff6a2a 0%, #f04800 45%, #c73500 100%);
-    --tinte: #ffdcc6;
+    --f1: #ea5e1e;
+    --f2: #df5314;
+    --f3: #d14a10;
 }
 
 .canales-mesa {
     --muelle: cubic-bezier(0.34, 1.56, 0.64, 1);
-    --h: 30rem;
-    --paso: 4rem;
+    --h: 28.2rem;
+    --paso: 3.8rem;
+    --borde: 1px;
     max-width: 900px;
     margin: 0 auto;
     box-sizing: border-box;
-    padding: 3.2rem 3.5rem 3.5rem;
-    background-color: var(--tinte, #eceff3);
-    background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0) 100%);
+    padding: 3.2rem 3.5rem 4.5rem;
+    color: var(--blanco);
+    /* Los mismos tonos de la carta, sin el más claro */
+    background: linear-gradient(135deg, var(--f2) 0%, var(--f3) 100%);
     border-radius: var(--radio_grande);
     text-align: left;
-    transition: background-color 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: --f1 0.6s ease, --f2 0.6s ease, --f3 0.6s ease;
 }
 
 /* --- Cabecera --- */
@@ -1251,16 +1261,17 @@ section {
 .canales-intro__titulo {
     font-size: 2.2rem;
     font-weight: 700;
-    color: var(--negro);
+    color: var(--blanco);
     letter-spacing: -0.02em;
     line-height: 1.2;
     margin: 0 0 0.6rem;
 }
 
 .canales-intro__desc {
+    text-wrap: balance;
     font-size: 1.6rem;
     line-height: 1.55;
-    color: var(--negro_claro);
+    color: rgba(255, 255, 255, 0.9);
     margin: 0;
     max-width: 44ch;
 }
@@ -1325,7 +1336,7 @@ section {
     width: 0.9rem;
     height: 0.9rem;
     border-radius: 50px;
-    background: rgba(10, 10, 10, 0.18);
+    background: rgba(255, 255, 255, 0.45);
     transition: width 0.45s var(--muelle), background var(--transicion);
 }
 
@@ -1335,13 +1346,13 @@ section {
 
 .canales-punto[aria-pressed="true"]::after {
     width: 2.6rem;
-    background: var(--c);
+    background: var(--blanco);
 }
 
 .canales-flecha:focus-visible,
 .canales-punto:focus-visible,
 .canales-baraja:focus-visible {
-    outline: 2px solid var(--negro);
+    outline: 2px solid var(--blanco);
     outline-offset: 3px;
 }
 
@@ -1350,7 +1361,7 @@ section {
     position: relative;
     height: calc(var(--h) + 3.5rem);
     margin-top: 2.4rem;
-    border-radius: 2.6rem;
+    border-radius: 2.4rem;
     touch-action: pan-y;
 }
 
@@ -1364,20 +1375,20 @@ section {
     position: absolute;
     top: 1.5rem;
     left: 0;
-    width: calc(100% - 3 * var(--paso) - 2rem);
+    width: calc(94% - 13.2rem);
     height: var(--h);
     box-sizing: border-box;
-    padding: 2.8rem 6rem 2.8rem 3rem;
+    padding: 2.6rem 5.6rem 2.6rem 2.8rem;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     overflow: hidden;
     color: var(--blanco);
-    background: var(--fondo, var(--c));
-    border-radius: 2.6rem;
+    background: linear-gradient(135deg, var(--f1) 0%, var(--f2) 48%, var(--f3) 100%) border-box;
+    border: var(--borde) solid rgba(255, 255, 255, 0.2);
+    border-radius: 2.4rem;
     box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.18),
-        0 14px 34px rgba(0, 0, 0, 0.14),
+        0 10px 28px rgba(0, 0, 0, 0.24),
         0 2px 6px rgba(0, 0, 0, 0.06);
     z-index: calc(10 - var(--n));
     transform-origin: 0% 100%;
@@ -1392,8 +1403,9 @@ section {
     cursor: pointer;
 }
 
+/* Asoma lo justo para enseñar su icono */
 .canal-naipe:not([data-pos="0"]):hover {
-    --asoma: 1rem;
+    --asoma: 2.8rem;
 }
 
 /* Sacar una carta de detrás */
@@ -1410,30 +1422,28 @@ section {
 
 .canal-naipe__lomo {
     position: absolute;
-    top: 2.4rem;
-    right: 1.3rem;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.7rem;
-    writing-mode: vertical-rl;
-    font-size: 1.3rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    top: 1.9rem;
+    right: 1.9rem;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+
+.canal-naipe:not([data-pos="0"]):hover .canal-naipe__lomo {
+    opacity: 1;
 }
 
 .canal-naipe__lomo svg {
     display: block;
-    width: 1.6rem;
-    height: 1.6rem;
+    width: 1.5rem;
+    height: 1.5rem;
 }
 
 .canal-naipe__marca {
     position: absolute;
-    right: 4rem;
-    bottom: -5rem;
-    width: 22rem;
-    height: 22rem;
+    right: 3.8rem;
+    bottom: -4.7rem;
+    width: 20.6rem;
+    height: 20.6rem;
     color: var(--blanco);
     opacity: 0.09;
     rotate: -12deg;
@@ -1452,14 +1462,14 @@ section {
 .canal-naipe__cabeza {
     display: flex;
     align-items: center;
-    gap: 1.4rem;
+    gap: 1.3rem;
     margin-bottom: auto;
 }
 
 .canal-naipe__ico {
-    width: 6.4rem;
-    height: 6.4rem;
-    border-radius: 1.9rem;
+    width: 6rem;
+    height: 6rem;
+    border-radius: 1.8rem;
     display: grid;
     place-items: center;
     background: rgba(255, 255, 255, 0.16);
@@ -1467,24 +1477,22 @@ section {
 
 .canal-naipe__ico svg {
     display: block;
-    width: 3.2rem;
-    height: 3.2rem;
+    width: 3rem;
+    height: 3rem;
 }
 
 .canal-naipe__handle {
     display: inline-flex;
     align-items: center;
-    padding: 0.4rem 1.1rem;
+    padding: 0.4rem 1rem;
     border-radius: 50px;
     background: rgba(255, 255, 255, 0.16);
-    backdrop-filter: blur(32px) saturate(180%);
-    -webkit-backdrop-filter: blur(32px) saturate(180%);
-    font-size: 1.3rem;
+    font-size: 1.25rem;
     font-weight: 600;
 }
 
 .canal-naipe__nombre {
-    font-size: 3.4rem;
+    font-size: 3.2rem;
     font-weight: 700;
     letter-spacing: -0.025em;
     line-height: 1.05;
@@ -1492,10 +1500,11 @@ section {
 }
 
 .canal-naipe__desc {
-    font-size: 1.55rem;
+    text-wrap: pretty;
+    font-size: 1.45rem;
     line-height: 1.5;
-    color: rgba(255, 255, 255, 0.88);
-    margin: 0 0 2rem;
+    color: var(--blanco);
+    margin: 0 0 1.9rem;
     max-width: 40ch;
 }
 
@@ -1503,11 +1512,11 @@ section {
     display: inline-flex;
     align-items: center;
     gap: 0.8rem;
-    padding: 1rem 2rem;
+    padding: 0.95rem 1.9rem;
     border-radius: 50px;
     background: var(--blanco);
     color: var(--negro);
-    font-size: 1.5rem;
+    font-size: 1.4rem;
     font-weight: 600;
     text-decoration: none;
     position: relative;
@@ -2103,6 +2112,21 @@ section {
         padding: 2.2rem 4.6rem 2.2rem 2.2rem;
     }
 
+    /* En móvil, detrás solo asoma el color de cada carta */
+    .canal-naipe__marca {
+        display: none;
+    }
+
+    .canal-naipe__cabeza,
+    .canal-naipe__nombre,
+    .canal-naipe__desc {
+        transition: opacity 0.25s ease;
+    }
+
+    .canal-naipe:not([data-pos="0"]):not(.sacando) > :not(.canal-naipe__lomo) {
+        opacity: 0;
+    }
+
     .canal-naipe__cabeza {
         flex-direction: column;
         align-items: flex-start;
@@ -2127,13 +2151,6 @@ section {
     .canal-naipe__desc {
         font-size: 1.4rem;
         margin-bottom: 1.6rem;
-    }
-
-    .canal-naipe__marca {
-        width: 16rem;
-        height: 16rem;
-        right: -3rem;
-        bottom: -3rem;
     }
 
 
@@ -2215,5 +2232,16 @@ section {
     .usuario_icono {
         width: 14px;
         height: 14px;
+    }
+}
+
+@media (max-width: 345px) {
+    .canal-naipe {
+        padding: 1.6rem 1.4rem;
+    }
+
+    .canal-naipe__handle,
+    .canal-naipe__cta {
+        white-space: nowrap;
     }
 }
