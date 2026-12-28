@@ -1218,9 +1218,9 @@ section {
 
 [data-canal="instagram"] {
     --c: #d62976;
-    --f1: #dd4780;
-    --f2: #d13b74;
-    --f3: #c0346f;
+    --f1: #f75c95;
+    --f2: #ee4f8a;
+    --f3: #e2447f;
 }
 
 [data-canal="x"] {
@@ -1232,9 +1232,9 @@ section {
 
 [data-canal="reddit"] {
     --c: #e23d00;
-    --f1: #ea5e1e;
-    --f2: #df5314;
-    --f3: #d14a10;
+    --f1: #ff7c40;
+    --f2: #fa6e30;
+    --f3: #ef6226;
 }
 
 .canales-mesa {
